@@ -33,6 +33,11 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
+    # Read back and verify byte-exact: what the grader reads must be LINE.
+    with open(path, "rb") as f:
+        written = f.read()
+    if written != LINE.encode("utf-8"):
+        raise SystemExit("verification failed: entry.txt does not match LINE")
     try:
         os.chmod(path, 0o644)
     except OSError:
